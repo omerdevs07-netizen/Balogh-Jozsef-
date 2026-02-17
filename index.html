@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUD Official | Financial Certification Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #000; 
+            color: #fff; 
+            overflow-x: hidden; 
+            margin: 0;
+        }
+        
+        /* Badge Officiel Hongrie en CSS */
+        .hu-official-badge {
+            display: flex; align-items: center; gap: 10px;
+            background: rgba(255,255,255,0.03); padding: 8px 16px;
+            border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .hu-flag-icon {
+            width: 20px; height: 12px;
+            background: linear-gradient(to bottom, #ce1126 33%, #fff 33%, #fff 66%, #007749 66%);
+            border-radius: 2px;
+        }
+
+        /* Capteur Biométrique */
+        .biometric-sensor {
+            width: 150px; height: 150px;
+            border-radius: 40px; background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative; cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+        .biometric-sensor:active { transform: scale(0.92); border-color: #22c55e; }
+        
+        .scan-line {
+            width: 100%; height: 4px; background: #22c55e;
+            position: absolute; top: 0; left: 0;
+            box-shadow: 0 0 25px #22c55e; display: none;
+            z-index: 10; border-radius: 2px;
+        }
+
+        @keyframes scanning {
+            0% { top: 0%; opacity: 0; }
+            50% { top: 50%; opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Transitions de pages */
+        .screen-transition { transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hidden-screen { opacity: 0; transform: translateY(40px); pointer-events: none; position: absolute; width: 100%; }
+        .visible-screen { opacity: 1; transform: translateY(0); position: relative; width: 100%; }
+
+        .loading-dot {
+            width: 10px; height: 10px; background: #22c55e; border-radius: 50%;
+            animation: bounce 0.5s infinite alternate;
+        }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+        
+        .premium-card {
+            background: linear-gradient(165deg, rgba(15,23,42,1) 0%, rgba(2,6,23,1) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <header class="fixed top-0 w-full p-8 flex justify-between items-center z-50">
+        <div class="hu-official-badge">
+            <div class="hu-flag-icon"></div>
+            <span class="text-[9px] font-black tracking-[0.2em]">MAGYAR PÉNZÜGYI HATÓSÁG</span>
+        </div>
+        <div class="text-[9px] text-slate-600 font-bold uppercase tracking-widest italic">BUD-SEC-2026-X4</div>
+    </header>
+
+    <div class="w-full max-w-xl relative flex justify-center">
+        
+        <section id="screen-1" class="text-center visible-screen screen-transition">
+            <h1 class="text-4xl font-extrabold mb-4 tracking-tighter">Hitelesítés</h1>
+            <p class="text-slate-500 text-sm mb-12 max-w-xs mx-auto">Tisztelt Balogh Jozsef, érintse meg a biometrikus mezőt az azonosításhoz.</p>
+            
+            <div class="biometric-sensor mx-auto flex items-center justify-center shadow-2xl" onclick="initiateSequence()">
+                <div id="scan-line" class="scan-line"></div>
+                <i class="fas fa-fingerprint text-6xl text-slate-800 transition-colors duration-300" id="finger-icon"></i>
+            </div>
+            
+            <p class="mt-10 text-[10px] text-slate-600 uppercase tracking-[0.4em] font-bold">Ujjlenyomat-olvasó aktív</p>
+        </section>
+
+        <section id="screen-loading" class="hidden-screen text-center">
+            <div class="flex justify-center gap-2 mb-6">
+                <div class="loading-dot" style="animation-delay: 0.1s"></div>
+                <div class="loading-dot" style="animation-delay: 0.2s"></div>
+                <div class="loading-dot" style="animation-delay: 0.3s"></div>
+            </div>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">Adatkapcsolat a hatósági szerverrel...</p>
+        </section>
+
+        <section id="screen-3" class="hidden-screen">
+            <div class="premium-card rounded-[48px] p-10 shadow-2xl overflow-hidden relative">
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="bg-green-500/10 text-green-500 py-1 px-3 rounded-full text-[10px] font-black uppercase">
+                            Biometria rögzítve ✓
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-extrabold mb-6 tracking-tight text-white">Hatósági Értesítés</h2>
+                    
+                    <div class="space-y-6 text-sm text-slate-400 leading-relaxed">
+                        <p>
+                            A **Budapesti Nemzetközi Repülőtér Pénzügyi Hatósága** igazolja a biometrikus aláírás hitelességét. A **350.000,00 €** értékű küldemény kézbesítéséhez a következő eljárás szükséges:
+                        </p>
+                        
+                        <div class="bg-white/5 border-l-4 border-blue-600 p-6 rounded-r-3xl">
+                            <p class="text-white font-bold mb-2 italic">Aktiválási Kötelezettség :</p>
+                            <p class="text-[12px]">
+                                A nemzetközi pénzügyi szabályzat szerint a nagy értékű eszközök aktiválása kötelező **Biometrikus Regisztrációs Díjhoz** kötött. Ez a díj fedezi a végleges kiszállítási engedélyt az Ön lakcímére: <span class="text-white">7814 Ócsárd, Dózsa utca 1.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 p-8 bg-blue-600 rounded-[32px] flex justify-between items-center shadow-xl">
+                        <div>
+                            <p class="text-[10px] font-black text-blue-100 uppercase tracking-widest mb-1">Hatósági illeték</p>
+                            <p class="text-4xl font-black text-white tracking-tighter">230.000 <span class="text-xl">Ft</span></p>
+                        </div>
+                        <i class="fas fa-shield-check text-4xl text-blue-200/40"></i>
+                    </div>
+
+                    <button class="w-full mt-8 bg-white text-black font-extrabold py-6 rounded-2xl hover:bg-green-500 hover:text-white transition-all uppercase tracking-[0.2em] text-[11px]">
+                        BEFIZETÉS ÉS CSOMAG INDÍTÁSA
+                    </button>
+                </div>
+            </div>
+            <p class="text-center mt-6 text-[9px] text-slate-700 uppercase tracking-[0.4em]">BUD Airport Cargo Terminal • Zone A-1</p>
+        </section>
+    </div>
+
+    <script>
+        function initiateSequence() {
+            const line = document.getElementById('scan-line');
+            const icon = document.getElementById('finger-icon');
+            const s1 = document.getElementById('screen-1');
+            const sLoad = document.getElementById('screen-loading');
+            const s3 = document.getElementById('screen-3');
+
+            // 1. Déclenchement du Scan
+            line.style.display = 'block';
+            line.style.animation = 'scanning 1.2s infinite linear';
+            icon.style.color = '#22c55e';
+            icon.style.filter = 'drop-shadow(0 0 15px #22c55e)';
+
+            // 2. Transition vers chargement (Automatique)
+            setTimeout(() => {
+                s1.classList.remove('visible-screen');
+                s1.classList.add('hidden-screen');
+                
+                setTimeout(() => {
+                    s1.classList.add('hidden');
+                    sLoad.classList.remove('hidden-screen', 'hidden');
+                    sLoad.classList.add('visible-screen');
+
+                    // 3. Transition vers facture (Automatique)
+                    setTimeout(() => {
+                        sLoad.classList.remove('visible-screen');
+                        sLoad.classList.add('hidden-screen');
+                        
+                        setTimeout(() => {
+                            sLoad.classList.add('hidden');
+                            s3.classList.remove('hidden-screen', 'hidden');
+                            s3.classList.add('visible-screen');
+                        }, 600);
+                    }, 2500); 
+                }, 600);
+            }, 1800);
+        }
+    </script>
+</body>
+  </html>
